@@ -1,6 +1,15 @@
 # Indev ota changelogs
 ## https://anki2.ca/otas/1.6-rebuild/indev/
 
+## 1.6.1.0104 (2026/11/29)
+### Victor side changes:
+Update Victor to `0592a907dfdc6474b0a1041a433067e976c6413d`:
+- Add a command for Vector to flip a coin (still wip).
+- Remove the update option in CCIS.
+- Sprites look better on 2.0.
+- Can now set a custom bot name pronounciation. (Needs work in Wired still)
+- Use seconds instead of miliseconds for randomness seed.
+
 ## 1.6.1.0103 (2026/11/12)
 ### Victor side changes:
 Update Victor to `1f8c0793bc1ef23540eee796ea199810b8384057`:
