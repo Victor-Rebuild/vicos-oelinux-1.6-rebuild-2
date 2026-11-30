@@ -56,27 +56,7 @@ if [ $# -gt 0 ]; then
     esac
 fi
 
-if [ "${URL}" = "" ]; then
-    echo "Give a ota to download"
-    echo "Or use "update-engine-rebuild" if you're trying to update rebuild"
-    exit 1
-fi
-
-systemctl -q stop update-engine
-
 echo "Current OS Version: `getprop ro.anki.version`"
-
-mkdir -p /run/vic-switchboard
-
-echo "UPDATE_ENGINE_ENABLED=True" > /run/vic-switchboard/update-engine.env
-echo "UPDATE_ENGINE_MAX_SLEEP=1" >> /run/vic-switchboard/update-engine.env
-echo "UPDATE_ENGINE_ALLOW_DOWNGRADE=True" >> /run/vic-switchboard/update-engine.env
-echo "UPDATE_ENGINE_URL=$URL" >> /run/vic-switchboard/update-engine.env
-echo "UPDATE_ENGINE_DEBUG=True" >> /run/vic-switchboard/update-engine.env
-
-chown -R net:anki /run/vic-switchboard
-
-systemctl restart update-engine
 
 echo "Stopping anki-robot.target... (eyes will go dark)"
 systemctl stop anki-robot.target
@@ -90,6 +70,25 @@ echo 512 > /sys/kernel/debug/msm-bus-dbg/shell-client/slv
 echo 0 > /sys/kernel/debug/msm-bus-dbg/shell-client/ab
 echo active clk2 0 1 max 800000 > /sys/kernel/debug/rpm_send_msg/message # Max RAM freq in KHz = 400MHz
 echo 1 > /sys/kernel/debug/msm-bus-dbg/shell-client/update_request
+
+if [ "${URL}" = "" ]; then
+    echo "URL Empty, running update-engine-rebuild."
+    /usr/sbin/update-engine-rebuild -v
+    echo -e "\n\nRebooting....."
+    sleep 2
+    sync
+    reboot & exit 0
+fi
+
+systemctl -q stop update-engine
+mkdir -p /run/vic-switchboard
+echo "UPDATE_ENGINE_ENABLED=True" > /run/vic-switchboard/update-engine.env
+echo "UPDATE_ENGINE_MAX_SLEEP=1" >> /run/vic-switchboard/update-engine.env
+echo "UPDATE_ENGINE_ALLOW_DOWNGRADE=True" >> /run/vic-switchboard/update-engine.env
+echo "UPDATE_ENGINE_URL=$URL" >> /run/vic-switchboard/update-engine.env
+echo "UPDATE_ENGINE_DEBUG=True" >> /run/vic-switchboard/update-engine.env
+chown -R net:anki /run/vic-switchboard
+systemctl restart update-engine
 
 echo
 
