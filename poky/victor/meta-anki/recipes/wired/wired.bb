@@ -110,6 +110,7 @@ do_compile[network] = "1"
 
 do_compile() {
     cd "${EXTERNALSRC}"
+    rm -rf build/
     run_victor make
 }
 

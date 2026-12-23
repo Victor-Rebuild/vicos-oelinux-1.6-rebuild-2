@@ -91,6 +91,7 @@ do_compile[pseudo] = "0"
 
 do_compile() {
     cd "${EXTERNALSRC}"
+    rm -rf build/
     build_verbose ./build.sh
 }
 
