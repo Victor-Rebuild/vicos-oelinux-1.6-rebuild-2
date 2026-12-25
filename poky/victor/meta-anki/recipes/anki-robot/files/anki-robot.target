@@ -1,4 +1,5 @@
 [Unit]
 Description=Anki Robotics System
-Requires=multi-user-done.service
+Requires=multi-user-done.service mount-data.service
+After=mount-data.service
 AllowIsolate=yes
