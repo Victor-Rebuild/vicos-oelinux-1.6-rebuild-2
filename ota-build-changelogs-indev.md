@@ -1,6 +1,38 @@
 # Indev ota changelogs
 ## https://anki2.ca/otas/1.6-rebuild/indev/
 
+## 1.6.1.0105 (2026/12/24)
+[Mimo](https://github.com/MimoAW/) made his first contributions!
+### Victor side changes:
+Update Victor to `9f480d157d520ccc9c7ada184e8da27ba4af2f32`:
+- 60fps sprite sequences.
+- re-add backpack lights for overheated/overheated-on-charger/charging-low-battery/low-battery-overheated.
+    - WireOS lights for these were designed by [Mimo](https://github.com/MimoAW/)!
+- Fix custom eye color reverting on boot.
+- Fix Rebuild Eyes loading Hue as Saturation and Saturation as Hue.
+- Behaviors can now override Vector's eye color:
+    - Dance To The Beat uses it now.
+    - Lowlight now sets the eye color to white and sets it back afterwards.
+- Dance To The Beat eye color improvements: 
+    - Eye color now syncs correctly to the beat.
+    - Eye color can now be toggled to fully random and not just Vector's presets.
+- Redesign server info screen.
+- Reonboarding clears the robot certificate.
+- Take a photo backpack light should be more synced.
+- Vector no longer pretends to stream when the battery is low.
+- Snake improvements:
+    - Point sound maybe no longer loops.
+    - Different getouts depending on the score.
+    - Scale is now the same between 1.0 and 2.0.
+    - Fix counting snake score.
+
+### oelinux side changes:
+- Improve reliability of being able to recover from crash on Vector 2.0.
+- `update-os` now runs `update-engine-rebuild` if link is empty.
+- upx `vic-verbose`.
+- Slim down the kernel.
+- Don't start vector processes until the autorun is done.
+
 ## 1.6.1.0104 (2026/11/29)
 ### Victor side changes:
 Update Victor to `0592a907dfdc6474b0a1041a433067e976c6413d`:
