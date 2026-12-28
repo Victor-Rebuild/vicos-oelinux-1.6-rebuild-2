@@ -1,4 +1,4 @@
-# vicos-1.6-rebuild-2
+# vicos-oelinux-1.6-rebuild-2
 
 ## Prebuilt OTA:
 
@@ -88,7 +88,7 @@ sudo apt install -y build-essential chrpath cpio debianutils diffstat expect fil
 git clone https://github.com/os-vector/wire-os --recurse-submodules
 cd wire-os
 ./build/build.sh -nd -bt dev -v <build-increment>
-# build-increment can be any number you want. it will be the final number of the OTA: 3.0.1.<incrememnt>.ota
+# build-increment can be any number you want. it will be the final number of the OTA: 1.6.1.<incrememnt>.ota
 ```
 
 </details>
@@ -105,7 +105,7 @@ cd wire-os
     dev is recommended. if you unlocked a bot with unlock-prod-*.ota, use that
 -v <increment>
     required. increment: [any int 0-9999]
-    (final file will be 3.0.1.<build increment>.ota)
+    (final file will be 1.6.1.<build increment>.ota)
 -bp <password>
     boot image signing password: [string]
     not required for dev builds
@@ -123,6 +123,6 @@ cd wire-os
 
 ## Donate
 
-I don't have any donations, please donate to wire via the link below instead, Wire is the only reason 1.6-Rebuild was possible.
+I have donations now, but do note by donating to me, 25% of whatever is donated will go to Wire, he's the reason the Vector community is what it is right now.
 
-[![Buy Wire A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/kercre123)
+[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/emsw)
